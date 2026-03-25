@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* navbar */
+        .nav{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-left: 50px;
+            padding-right: 50px;
+        }
+        .menu{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+        .logo01{
+            width: 3.5em;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+
+            
+        }
+        /* body */
+
+         .container{
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding-left: 50px;
+            padding-right: 50px;
+        }
+        .textbox{
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: start;
+            gap: 10px;
+        }
+        .image1{
+            width: 400px;
+            height: 400px;
+        }
+        .imgbox{
+            width: 30%;
+            display: flex;
+            flex-direction: row;
+            justify-content: end;
+            align-items: end;
+
+        }
+        .Btn{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: red;
+            padding: 10px 50px;
+            border: 0;
+            border-radius: 20px;
+            
+        }
+
+        /* footer */
+        .footer {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+
+        }
+
+        .medialist {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            list-style: none;
+            gap: 40px;
+        }
+        .media-icon{
+            width:25px;
+            height:25px;
+        }
+
+        .switch {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding-right:50px;
+        }
+        .bars-icon{
+            display: none;
+            width: 30px;
+            height: 30px;
+        }
+
+        .slidebox .slide.active{
+            display: block;
+        }
+        .slidebox .slide{
+            display: none;
+        }
+
+        @media (max-width:600px) {
+            .menu{
+                display: none;
+            }
+            .bars-icon{
+                display: block;
+                width: 30px;
+                height: 30px;
+            }
+            .container{
+                display: flex;
+                flex-direction: column;
+                justify-content: start;
+                align-items: start;
+                gap: 20px;
+            }
+            .textbox {
+                width: 100%;
+            }
+            .imgbox{
+                width: 100%;
+            }
+            
+        }
+
+
+
+
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <nav>
+            <a href="#"><img src="img/logo.png" class="logo01"></a>
+        </nav>
+        <img src="img/bars.png" class="bars-icon">
+        <ul class="menu">
+            <li>Home</li>
+            <li>Menu</li>
+            <li>About</li>
+            <li>Contect</li>
+        </ul>
+    </div>
+    <div class="container">
+        <div class="textbox">
+            <h1>It's Finger </h1>
+            <h2>Lickin Good</h2>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Praesentium minus vel laborum architecto iusto blanditiis sequi quisquam animi ducimus laudantium obcaecati, ea libero officia aliquid id natus expedita commodi reiciendis officiis eligendi eveniet. Porro cum magni error odit ullam, labore rem, deserunt distinctio sequi debitis ab ipsa voluptatem accusamus dignissimos.</p>
+            <button class="Btn">Order Now</button>
+        </div>
+        <div class="imgbox">
+            <div class="slidebox">
+                <img src="img/product1.png" class="image1 slide active">
+                <img src="img/product2.png" class="image1 slide ">
+                <img src="img/product3.png" class="image1 slide">
+                <img src="img/product5.png" class="image1 slide">
+            </div>
+            
+        </div>
+        
+    </div>
+     <div class="footer">
+
+        <ul class="medialist">
+            <li><img src="img/facebook.png" class="media-icon"></li>
+            <li><img src="img/instagram.png" class="media-icon"></li>
+            <li><img src="img/twitter.png" class="media-icon"></li>
+
+        </ul>
+        <div class="switch">
+            <button class="backBtn">
+                < </button>
+        <button class="nextBtn">></button>
+        </div>
+
+    </div>
+
+    <script>
+        var i=0;
+        var arrLength=0;
+        const slides=document.querySelectorAll(".slide")
+        const nextBtn=document.querySelector(".nextBtn")
+        const backBtn=document.querySelector(".backBtn")
+        arrLength=slides.length;
+
+        //animation
+        function ActiveSlide(n){
+            for(slide of slides)
+                  slide.classList.remove('active')
+            slides[n].classList.add('active')
+        }
+
+        nextBtn.addEventListener("click",(e)=>{
+            e.preventDefault()
+            
+            if(i==arrLength-1){
+                i=0;
+               
+            }
+            else{
+                i++;
+                
+            }
+
+            ActiveSlide(i)
+           
+        })
+
+
+        backBtn.addEventListener("click",(e)=>{
+            e.preventDefault()
+            
+            if(i==0){
+                i=arrLength-1;
+               
+            }
+            else{
+                i--;
+                
+            }
+
+            ActiveSlide(i)
+           
+        })
+    </script>
+    
+</body>
+</html>
